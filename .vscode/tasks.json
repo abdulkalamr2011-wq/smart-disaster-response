@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Beacon (g++)",
+      "type": "shell",
+      "command": "g++",
+      "args": ["-std=c++17", "-O2", "-pthread", "main.cpp", "-o", "beacon.exe", "-lws2_32"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+      },
+      "problemMatcher": "$gcc",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run Beacon",
+      "type": "shell",
+      "command": "./beacon.exe",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+      },
+      "dependsOn": "Build Beacon (g++)",
+      "problemMatcher": []
+    }
+  ]
+}
+
